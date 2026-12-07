@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventario del laboratorio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="barra">
+      <span class="barra__marca">Laboratorio B-204</span>
+      <nav class="barra__menu" aria-label="Secciones">
+        <a href="#" aria-current="page">Inventario</a>
+        <a href="#">Préstamos</a>
+        <a href="#">Mantenimiento</a>
+      </nav>
+    </header>
+
+    <main class="contenido">
+      <h1>Inventario de equipos</h1>
+      <p class="contenido__resumen">24 equipos registrados · 3 en mantenimiento · revisado el lunes</p>
+
+      <table class="tabla">
+        <thead>
+          <tr><th scope="col">Código</th><th scope="col">Equipo</th><th scope="col">Responsable</th><th scope="col">Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LAB-001</td><td>Computadora de escritorio</td><td>Laboratorio</td><td><span class="estado estado--ok">Disponible</span></td></tr>
+          <tr><td>LAB-002</td><td>Computadora de escritorio</td><td>Laboratorio</td><td><span class="estado estado--ok">Disponible</span></td></tr>
+          <tr><td>LAB-007</td><td>Proyector</td><td>Docente de turno</td><td><span class="estado estado--prestado">Prestado</span></td></tr>
+          <tr><td>LAB-012</td><td>Switch de 24 puertos</td><td>Soporte de TI</td><td><span class="estado estado--falla">En mantenimiento</span></td></tr>
+          <tr><td>LAB-015</td><td>Laptop</td><td>Préstamos</td><td><span class="estado estado--prestado">Prestado</span></td></tr>
+          <tr><td>LAB-019</td><td>Impresora</td><td>Laboratorio</td><td><span class="estado estado--ok">Disponible</span></td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <aside id="reporte" class="talonario" data-estado="listo" aria-labelledby="reporte-titulo">
+      <div class="talonario__talon" aria-hidden="true">
+        <svg class="talonario__icono" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2" />
+        </svg>
+        <span class="talonario__numero" id="numero">nuevo</span>
+      </div>
+
+      <form class="talonario__cuerpo" id="reporte-form" novalidate>
+        <h2 class="talonario__titulo" id="reporte-titulo">Reportar problema</h2>
+
+        <label class="campo__etiqueta" for="asunto">Asunto</label>
+        <input class="campo" id="asunto" name="asunto" maxlength="255" autocomplete="off" placeholder="El proyector LAB-007 no enciende" aria-describedby="asunto-error" />
+        <p class="campo__error" id="asunto-error" role="alert"></p>
+
+        <label class="campo__etiqueta" for="detalle">Detalle <span class="campo__opcional">opcional</span></label>
+        <textarea class="campo campo--area" id="detalle" name="detalle" rows="3" placeholder="Qué estabas haciendo cuando pasó"></textarea>
+
+        <p class="talonario__nota">Se adjunta una captura de esta pantalla.</p>
+
+        <div class="talonario__acciones">
+          <button class="boton" id="enviar" type="submit">Enviar reporte</button>
+          <button class="boton boton--secundario" id="nuevo" type="button">Reportar otro</button>
+        </div>
+        <p class="talonario__estado" id="estado" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
