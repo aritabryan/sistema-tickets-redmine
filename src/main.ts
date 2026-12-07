@@ -1,8 +1,6 @@
 import html2canvas from 'html2canvas-pro';
 import './style.css';
 
-// Las peticiones van a /redmine y el proxy de vite.config.js las reenvía
-// al servidor con la clave de la API.
 const API = '/redmine';
 const PROYECTO = import.meta.env.VITE_REDMINE_PROJECT;
 
@@ -29,7 +27,6 @@ function cambiarEstado(estado: Estado, texto = ''): void {
   detalle.readOnly = estado === 'enviado';
 }
 
-// Explica en palabras simples por qué Redmine no aceptó la petición.
 async function errorSegunRespuesta(respuesta: Response, paso: string): Promise<ErrorDeRedmine> {
   if (respuesta.status === 401 || respuesta.status === 403) {
     return new ErrorDeRedmine('Redmine no aceptó la clave de la API. Revisa REDMINE_API_KEY en el archivo .env.');
@@ -48,7 +45,6 @@ async function errorSegunRespuesta(respuesta: Response, paso: string): Promise<E
   return new ErrorDeRedmine(`Redmine respondió ${respuesta.status} al ${paso}.`);
 }
 
-// Toma una captura de la página sin el talonario.
 async function tomarCaptura(): Promise<Blob> {
   const lienzo = await html2canvas(document.body, {
     ignoreElements: (elemento) => elemento === panel,
@@ -63,7 +59,7 @@ async function tomarCaptura(): Promise<Blob> {
   });
 }
 
-// Paso 1: subir la imagen. Redmine devuelve un token para adjuntarla.
+// Redmine primero recibe la imagen y devuelve un token para adjuntarla al ticket.
 async function subirCaptura(imagen: Blob): Promise<string> {
   const respuesta = await fetch(`${API}/uploads.json?filename=captura.png`, {
     method: 'POST',
@@ -75,7 +71,6 @@ async function subirCaptura(imagen: Blob): Promise<string> {
   return datos.upload.token;
 }
 
-// Paso 2: crear el ticket con el asunto, el detalle y la captura adjunta.
 async function crearTicket(titulo: string, texto: string, token: string): Promise<number> {
   const respuesta = await fetch(`${API}/issues.json`, {
     method: 'POST',

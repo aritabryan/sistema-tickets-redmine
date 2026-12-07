@@ -1,8 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 
-// El navegador no habla directo con Redmine: le pide todo a /redmine y este
-// proxy lo reenvía al servidor con la clave de la API. Así la clave se queda
-// en el archivo .env y Redmine no tiene que permitir CORS.
+// Todo pasa por /redmine para que la clave se quede en el .env y no en el navegador.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
