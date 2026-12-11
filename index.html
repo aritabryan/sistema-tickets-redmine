@@ -4,12 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Inventario del laboratorio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <header class="barra">
@@ -40,31 +34,24 @@
       </table>
     </main>
 
-    <aside id="reporte" class="talonario" data-estado="listo" aria-labelledby="reporte-titulo">
-      <div class="talonario__talon" aria-hidden="true">
-        <svg class="talonario__icono" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2" />
-        </svg>
-        <span class="talonario__numero" id="numero">nuevo</span>
-      </div>
-
-      <form class="talonario__cuerpo" id="reporte-form" novalidate>
-        <h2 class="talonario__titulo" id="reporte-titulo">Reportar problema</h2>
+    <aside id="reporte" class="reporte" data-estado="listo" aria-labelledby="reporte-titulo">
+      <form id="reporte-form" novalidate>
+        <h2 class="reporte__titulo" id="reporte-titulo">Reportar un problema</h2>
 
         <label class="campo__etiqueta" for="asunto">Asunto</label>
-        <input class="campo" id="asunto" name="asunto" maxlength="255" autocomplete="off" placeholder="El proyector LAB-007 no enciende" aria-describedby="asunto-error" />
+        <input class="campo" id="asunto" name="asunto" maxlength="255" autocomplete="off" aria-describedby="asunto-error" />
         <p class="campo__error" id="asunto-error" role="alert"></p>
 
-        <label class="campo__etiqueta" for="detalle">Detalle <span class="campo__opcional">opcional</span></label>
-        <textarea class="campo campo--area" id="detalle" name="detalle" rows="3" placeholder="Qué estabas haciendo cuando pasó"></textarea>
+        <label class="campo__etiqueta" for="detalle">Detalle (opcional)</label>
+        <textarea class="campo" id="detalle" name="detalle" rows="3"></textarea>
 
-        <p class="talonario__nota">Se adjunta una captura de esta pantalla.</p>
+        <p class="reporte__nota">Se adjuntará una captura de esta pantalla.</p>
 
-        <div class="talonario__acciones">
+        <div class="reporte__acciones">
           <button class="boton" id="enviar" type="submit">Enviar reporte</button>
           <button class="boton boton--secundario" id="nuevo" type="button">Reportar otro</button>
         </div>
-        <p class="talonario__estado" id="estado" role="status" aria-live="polite"></p>
+        <p class="reporte__estado" id="estado" role="status" aria-live="polite"></p>
       </form>
     </aside>
 

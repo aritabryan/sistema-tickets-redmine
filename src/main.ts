@@ -14,7 +14,6 @@ const detalle = document.querySelector<HTMLTextAreaElement>('#detalle')!;
 const enviar = document.querySelector<HTMLButtonElement>('#enviar')!;
 const nuevo = document.querySelector<HTMLButtonElement>('#nuevo')!;
 const mensaje = document.querySelector<HTMLParagraphElement>('#estado')!;
-const numero = document.querySelector<HTMLSpanElement>('#numero')!;
 
 class ErrorDeRedmine extends Error {}
 
@@ -117,8 +116,7 @@ formulario.addEventListener('submit', async (evento) => {
     const captura = await tomarCaptura();
     const token = await subirCaptura(captura);
     const id = await crearTicket(titulo, armarDescripcion(detalle.value.trim()), token);
-    numero.textContent = `#${id}`;
-    cambiarEstado('enviado', `Ticket #${id} creado en Redmine con la captura adjunta.`);
+    cambiarEstado('enviado', `Ticket #${id} creado en Redmine.`);
   } catch (error) {
     const texto =
       error instanceof ErrorDeRedmine
@@ -135,7 +133,6 @@ asunto.addEventListener('input', () => {
 
 nuevo.addEventListener('click', () => {
   formulario.reset();
-  numero.textContent = 'nuevo';
   cambiarEstado('listo');
   asunto.focus();
 });
