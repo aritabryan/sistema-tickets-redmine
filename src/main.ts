@@ -14,8 +14,23 @@ const detalle = document.querySelector<HTMLTextAreaElement>('#detalle')!;
 const enviar = document.querySelector<HTMLButtonElement>('#enviar')!;
 const nuevo = document.querySelector<HTMLButtonElement>('#nuevo')!;
 const mensaje = document.querySelector<HTMLParagraphElement>('#estado')!;
+const proyectoId = document.querySelector<HTMLSpanElement>('#proyecto-id')!;
+const tituloLista = document.querySelector<HTMLHeadingElement>('#lista-titulo')!;
+const resumen = document.querySelector<HTMLParagraphElement>('#resumen')!;
+const tabla = document.querySelector<HTMLTableElement>('#tabla')!;
+const filas = document.querySelector<HTMLTableSectionElement>('#filas')!;
+const recargar = document.querySelector<HTMLButtonElement>('#recargar')!;
 
 class ErrorDeRedmine extends Error {}
+
+type Ticket = {
+  id: number;
+  subject: string;
+  status: { name: string; is_closed?: boolean };
+  priority: { name: string };
+  author: { name: string };
+  created_on: string;
+};
 
 function cambiarEstado(estado: Estado, texto = ''): void {
   panel.dataset.estado = estado;
@@ -99,6 +114,64 @@ function armarDescripcion(texto: string): string {
   ].join('\n');
 }
 
+async function cargarProyecto(): Promise<void> {
+  proyectoId.textContent = PROYECTO;
+  const respuesta = await fetch(`${API}/projects/${encodeURIComponent(PROYECTO)}.json`).catch(() => null);
+  if (!respuesta?.ok) return;
+  const datos = (await respuesta.json()) as { project: { name: string } };
+  tituloLista.textContent = datos.project.name;
+  if (datos.project.name === PROYECTO) proyectoId.textContent = '';
+  document.title = `${datos.project.name} · Mesa de ayuda`;
+}
+
+function celda(texto: string, clase?: string): HTMLTableCellElement {
+  const td = document.createElement('td');
+  td.textContent = texto;
+  if (clase) td.className = clase;
+  return td;
+}
+
+async function cargarTickets(resaltar?: number): Promise<void> {
+  recargar.disabled = true;
+  try {
+    const consulta = new URLSearchParams({ project_id: PROYECTO, status_id: '*', sort: 'id:desc', limit: '50' });
+    const respuesta = await fetch(`${API}/issues.json?${consulta}`);
+    if (!respuesta.ok) throw await errorSegunRespuesta(respuesta, 'cargar los tickets');
+    const datos = (await respuesta.json()) as { issues: Ticket[]; total_count: number };
+
+    filas.replaceChildren(
+      ...datos.issues.map((ticket) => {
+        const fila = document.createElement('tr');
+        if (ticket.id === resaltar) fila.className = 'tabla__nuevo';
+        if (ticket.status.is_closed) fila.classList.add('tabla__cerrado');
+        const fecha = new Date(ticket.created_on).toLocaleDateString('es-HN', { day: 'numeric', month: 'short', year: 'numeric' });
+        fila.append(
+          celda(String(ticket.id), 'tabla__num'),
+          celda(ticket.subject),
+          celda(ticket.status.name),
+          celda(ticket.priority.name),
+          celda(ticket.author.name),
+          celda(fecha),
+        );
+        return fila;
+      }),
+    );
+
+    const total = datos.total_count;
+    tabla.hidden = total === 0;
+    resumen.textContent =
+      total === 0
+        ? 'Todavía no hay tickets en este proyecto.'
+        : `${total} ${total === 1 ? 'ticket' : 'tickets'}${total > datos.issues.length ? `, se muestran los ${datos.issues.length} más recientes` : ''}.`;
+  } catch (error) {
+    tabla.hidden = true;
+    resumen.textContent =
+      error instanceof ErrorDeRedmine ? error.message : 'No hay conexión con Redmine. Revisa que el servidor esté encendido.';
+  } finally {
+    recargar.disabled = false;
+  }
+}
+
 formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   if (panel.dataset.estado === 'enviando') return;
@@ -117,6 +190,7 @@ formulario.addEventListener('submit', async (evento) => {
     const token = await subirCaptura(captura);
     const id = await crearTicket(titulo, armarDescripcion(detalle.value.trim()), token);
     cambiarEstado('enviado', `Ticket #${id} creado en Redmine.`);
+    await cargarTickets(id);
   } catch (error) {
     const texto =
       error instanceof ErrorDeRedmine
@@ -136,3 +210,8 @@ nuevo.addEventListener('click', () => {
   cambiarEstado('listo');
   asunto.focus();
 });
+
+recargar.addEventListener('click', () => cargarTickets());
+
+cargarProyecto();
+cargarTickets();

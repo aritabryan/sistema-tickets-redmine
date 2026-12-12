@@ -1,6 +1,6 @@
 # Sistema de tickets con Redmine
 
-App web de ejemplo con un cuadro para **reportar problemas**. Al enviar, toma una captura de la pantalla y crea un ticket en Redmine con el asunto, el detalle y la captura adjunta, usando la API REST de Redmine.
+Mesa de ayuda que lista los tickets de un proyecto de Redmine y tiene un cuadro para **reportar problemas**. Al enviar, toma una captura de la pantalla y crea un ticket en Redmine con el asunto, el detalle y la captura adjunta, usando la API REST de Redmine.
 
 Proyecto de la clase de Gobernabilidad de Tecnologías de Información, UNITEC.
 
@@ -32,7 +32,7 @@ Luego:
 npm run dev
 ```
 
-Abre `http://localhost:5173`, escribe el asunto y presiona **Enviar reporte**. El talón amarillo muestra el número del ticket creado.
+Abre `http://localhost:5173`, escribe el asunto y presiona **Enviar reporte**. La lista de la izquierda muestra los tickets del proyecto y marca el que se acaba de crear.
 
 ## Cómo funciona
 
@@ -46,7 +46,7 @@ El navegador no habla directo con Redmine: le pide todo a `/redmine` y el proxy 
 
 | Archivo | Para qué |
 |---|---|
-| `index.html` | La página de ejemplo y el cuadro de reporte |
+| `index.html` | La lista de tickets y el cuadro de reporte |
 | `src/style.css` | El diseño |
-| `src/main.ts` | La captura y el envío a Redmine |
+| `src/main.ts` | La lista de tickets, la captura y el envío a Redmine |
 | `vite.config.js` | El proxy hacia Redmine |
