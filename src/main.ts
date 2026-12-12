@@ -60,9 +60,13 @@ async function errorSegunRespuesta(respuesta: Response, paso: string): Promise<E
 }
 
 async function tomarCaptura(): Promise<Blob> {
+  // Solo lo que se ve en la ventana, como una captura de pantalla.
   const lienzo = await html2canvas(document.body, {
     ignoreElements: (elemento) => elemento === panel,
-    backgroundColor: null,
+    x: scrollX,
+    y: scrollY,
+    width: innerWidth,
+    height: innerHeight,
     logging: false,
   });
   return new Promise((resolver, rechazar) => {
