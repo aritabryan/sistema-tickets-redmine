@@ -1,0 +1,4 @@
+@key = CLAVE_DE_LA_API
+
+GET http://158.23.19.103/redmine/projects/tickets-demo/issues.xml
+X-Redmine-API-Key: {{key}}

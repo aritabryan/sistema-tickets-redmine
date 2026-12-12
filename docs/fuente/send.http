@@ -1,0 +1,11 @@
+@key = CLAVE_DE_LA_API
+
+POST http://158.23.19.103/redmine/issues.xml
+X-Redmine-API-Key: {{key}}
+Content-Type: application/xml
+
+<issue>
+  <project_id>tickets-demo</project_id>
+  <subject>PRUEBA desde la API</subject>
+  <description>COMENTARIO # 001</description>
+</issue>

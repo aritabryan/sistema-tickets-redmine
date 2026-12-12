@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mesa de ayuda</title>
+  </head>
+  <body>
+    <header class="barra">
+      <span class="barra__marca">Mesa de ayuda</span>
+      <span class="barra__proyecto" id="proyecto-id"></span>
+    </header>
+
+    <div class="pagina">
+      <main class="lista" aria-labelledby="lista-titulo">
+        <div class="lista__cabecera">
+          <h1 id="lista-titulo">Tickets</h1>
+          <button class="enlace" id="recargar" type="button">Actualizar</button>
+        </div>
+        <p class="lista__resumen" id="resumen">Cargando tickets de Redmine…</p>
+
+        <table class="tabla" id="tabla" hidden>
+          <thead>
+            <tr>
+              <th scope="col" class="tabla__num">#</th>
+              <th scope="col">Asunto</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Prioridad</th>
+              <th scope="col">Autor</th>
+              <th scope="col">Creado</th>
+            </tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </main>
+
+      <aside id="reporte" class="reporte" data-estado="listo" aria-labelledby="reporte-titulo">
+        <form id="reporte-form" novalidate>
+          <h2 class="reporte__titulo" id="reporte-titulo">Reportar un problema</h2>
+
+          <label class="campo__etiqueta" for="asunto">Asunto</label>
+          <input class="campo" id="asunto" name="asunto" maxlength="255" autocomplete="off" aria-describedby="asunto-error" />
+          <p class="campo__error" id="asunto-error" role="alert"></p>
+
+          <label class="campo__etiqueta" for="detalle">Detalle <span class="campo__opcional">opcional</span></label>
+          <textarea class="campo" id="detalle" name="detalle" rows="4"></textarea>
+
+          <p class="reporte__nota">Al enviar se adjunta una captura de la página.</p>
+
+          <div class="reporte__acciones">
+            <button class="boton" id="enviar" type="submit">Enviar reporte</button>
+            <button class="boton boton--secundario" id="nuevo" type="button">Reportar otro</button>
+          </div>
+          <p class="reporte__estado" id="estado" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
