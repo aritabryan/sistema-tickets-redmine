@@ -145,13 +145,20 @@ async function cargarTickets(resaltar?: number): Promise<void> {
         if (ticket.id === resaltar) fila.className = 'tabla__nuevo';
         if (ticket.status.is_closed) fila.classList.add('tabla__cerrado');
         const fecha = new Date(ticket.created_on).toLocaleDateString('es-HN', { day: 'numeric', month: 'short', year: 'numeric' });
+        const asuntoCelda = celda('', 'tabla__asunto');
+        const enlace = document.createElement('a');
+        enlace.href = `${__REDMINE_URL__}/issues/${ticket.id}`;
+        enlace.target = '_blank';
+        enlace.rel = 'noopener';
+        enlace.textContent = ticket.subject;
+        asuntoCelda.append(enlace);
         fila.append(
           celda(String(ticket.id), 'tabla__num'),
-          celda(ticket.subject),
-          celda(ticket.status.name),
-          celda(ticket.priority.name),
-          celda(ticket.author.name),
-          celda(fecha),
+          asuntoCelda,
+          celda(ticket.status.name, 'tabla__dato'),
+          celda(ticket.priority.name, 'tabla__dato'),
+          celda(ticket.author.name, 'tabla__autor'),
+          celda(fecha, 'tabla__dato'),
         );
         return fila;
       }),

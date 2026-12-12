@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => {
   };
 
   return {
+    define: { __REDMINE_URL__: JSON.stringify((env.REDMINE_URL ?? '').replace(/\/$/, '')) },
     server: { host: true, proxy: { '/redmine': redmine } },
     preview: { host: true, proxy: { '/redmine': redmine } },
   };

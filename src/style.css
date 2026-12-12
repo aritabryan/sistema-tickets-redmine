@@ -26,7 +26,7 @@ body {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  padding: 12px 28px;
+  padding: 12px max(28px, calc((100% - 1280px) / 2 + 28px));
   background: var(--primario);
   color: var(--blanco);
 }
@@ -38,7 +38,8 @@ body {
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 28px;
   align-items: start;
-  max-width: 1200px;
+  max-width: 1280px;
+  margin: 0 auto;
   padding: 24px 28px;
 }
 
@@ -64,6 +65,8 @@ body {
 .tabla__num { width: 1%; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
 .tabla__cerrado td { color: var(--texto-suave); }
 .tabla__nuevo td { background: var(--resaltado); }
+.tabla__asunto a { color: var(--texto); text-decoration: none; }
+.tabla__asunto a:hover { color: var(--primario); text-decoration: underline; }
 
 .reporte {
   position: sticky;
@@ -121,9 +124,31 @@ textarea.campo { resize: vertical; min-height: 80px; }
 .reporte[data-estado='enviado'] .boton--secundario { display: inline-block; }
 .reporte[data-estado='error'] .reporte__estado { color: var(--error); }
 
+/* En pantallas angostas el formulario va primero, que es a lo que se entra */
 @media (max-width: 900px) {
-  .pagina { grid-template-columns: 1fr; padding: 20px 16px; }
-  .reporte { position: static; }
-  .tabla th:nth-child(5), .tabla td:nth-child(5),
-  .tabla th:nth-child(6), .tabla td:nth-child(6) { display: none; }
+  .pagina { grid-template-columns: 1fr; gap: 20px; padding: 16px; }
+  .barra { padding: 12px 16px; }
+  .reporte { position: static; order: -1; }
+  .tabla th:nth-child(5), .tabla td:nth-child(5) { display: none; }
+}
+
+/* En el celular cada ticket es un bloque: número y asunto arriba, lo demás abajo */
+@media (max-width: 600px) {
+  .tabla, .tabla tbody { display: block; }
+  .tabla thead { display: none; }
+  .tabla tr {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--borde);
+  }
+  .tabla tr:last-child { border-bottom: 0; }
+  .tabla td { padding: 0; border: 0; }
+  .tabla td.tabla__num { flex: 0 0 32px; }
+  .tabla td.tabla__asunto { flex: 1 1 calc(100% - 32px); white-space: normal; font-weight: 600; }
+  .tabla td.tabla__dato { margin-top: 2px; font-size: 13px; color: var(--texto-suave); }
+  .tabla td.tabla__asunto + .tabla__dato { margin-left: 32px; }
+  .tabla td.tabla__dato ~ .tabla__dato::before { content: '·'; margin: 0 6px; }
+  .reporte { padding: 16px; }
+  .reporte__acciones .boton { flex: 1; }
 }
