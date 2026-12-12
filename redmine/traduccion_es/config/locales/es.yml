@@ -1,0 +1,192 @@
+# Textos que la traducción oficial de Redmine 6.1.7 deja en inglés.
+es:
+  activerecord:
+    errors:
+      messages:
+        not_a_date: no es una fecha válida
+        earlier_than_minimum_start_date: no puede ser anterior a %{date} por las peticiones que la preceden
+        not_a_regexp: no es una expresión regular válida
+        open_issue_with_closed_parent: Una petición abierta no se puede asociar a una tarea padre cerrada
+        must_contain_uppercase: debe contener letras mayúsculas (A-Z)
+        must_contain_lowercase: debe contener letras minúsculas (a-z)
+        must_contain_digits: debe contener números (0-9)
+        must_contain_special_chars: debe contener caracteres especiales (!, $, %, ...)
+        domain_not_allowed: contiene un dominio no permitido (%{domain})
+        too_simple: es demasiado sencilla
+    attributes:
+      doorkeeper/application:
+        scopes: Alcances
+  notice_issue_not_closable_by_open_tasks: Esta petición no se puede cerrar porque tiene al menos una subtarea abierta.
+  notice_issue_not_closable_by_blocking_issue: Esta petición no se puede cerrar porque la bloquea al menos una petición abierta.
+  notice_issue_not_reopenable_by_closed_parent_issue: Esta petición no se puede reabrir porque su petición padre está cerrada.
+  notice_invalid_watcher: 'Seguidor no válido: el usuario no recibirá notificaciones porque no tiene acceso a este objeto.'
+  error_can_not_remove_role_reason_members_html: <p>Los siguientes proyectos tienen miembros con este perfil:<br>%{projects}</p>
+  error_attachments_too_many: Este archivo no se puede subir porque supera el número máximo de archivos que se pueden adjuntar a la vez (%{max_number_of_files})
+  error_bulk_download_size_too_big: Estos adjuntos no se pueden descargar juntos porque el tamaño total supera el máximo permitido (%{max_size})
+  error_no_data_in_file: El archivo no contiene datos
+  error_spent_on_closed_issue: No se puede registrar tiempo en una petición cerrada
+  error_can_not_execute_macro_html: Error al ejecutar la macro <strong>%{name}</strong> (%{error})
+  error_macro_does_not_accept_block: Esta macro no acepta un bloque de texto
+  error_childpages_macro_no_argument: Sin argumentos, esta macro solo se puede usar en páginas del wiki
+  error_circular_inclusion: Se detectó una inclusión circular
+  error_page_not_found: Página no encontrada
+  error_filename_required: El nombre del archivo es obligatorio
+  error_invalid_size_parameter: Parámetro de tamaño no válido
+  error_attachment_not_found: No se encontró el adjunto %{name}
+  error_invalid_authenticity_token: El token de autenticidad del formulario no es válido.
+  error_query_statement_invalid: Ocurrió un error al ejecutar la consulta y quedó registrado. Avise al administrador de Redmine.
+  mail_destroy_project_failed: No se pudo eliminar el proyecto %{value}.
+  mail_destroy_project_successful: El proyecto %{value} se eliminó correctamente.
+  mail_destroy_project_with_subprojects_successful: El proyecto %{value} y sus subproyectos se eliminaron correctamente.
+  field_is_member_of_group: Miembro del grupo
+  field_principal: Usuario o grupo
+  field_passwd_changed_on: Último cambio de contraseña
+  field_current_password: Contraseña actual
+  field_twofa_scheme: Método de autenticación en dos pasos
+  field_time_entries: Registrar tiempo
+  field_toolbar_language_options: Lenguajes de la barra de resaltado de código
+  field_twofa_required: Exigir autenticación en dos pasos
+  field_default_issue_query: Consulta de peticiones por defecto
+  field_default_project_query: Consulta de proyectos por defecto
+  field_default_time_entry_activity: Actividad de tiempo dedicado por defecto
+  field_any_searchable: Cualquier texto buscable
+  field_estimated_remaining_hours: Tiempo restante estimado
+  field_last_activity_date: Última actividad
+  field_thousands_delimiter: Separador de miles
+  field_ratio_interval: Intervalo del porcentaje
+  setting_bulk_download_max_size: Tamaño total máximo para descargar varios archivos
+  setting_issue_done_ratio_interval: Intervalo de las opciones de % realizado
+  setting_copy_attachments_on_issue_copy: Copiar los adjuntos al copiar
+  setting_email_domains_allowed: Dominios de correo permitidos
+  setting_email_domains_denied: Dominios de correo no permitidos
+  setting_timelog_accept_closed_issues: Aceptar registros de tiempo en peticiones cerradas
+  setting_twofa: Autenticación en dos pasos
+  setting_related_issues_default_columns: Columnas por defecto de peticiones relacionadas y subtareas
+  setting_display_related_issues_table_headers: Mostrar los encabezados de la tabla
+  setting_reactions_enabled: Activar reacciones
+  permission_delete_project: Eliminar el proyecto
+  permission_select_project_publicity: Hacer el proyecto público o privado
+  permission_view_wiki_page_watchers: Ver la lista de seguidores de páginas del wiki
+  permission_add_wiki_page_watchers: Añadir seguidores a páginas del wiki
+  permission_delete_wiki_page_watchers: Quitar seguidores de páginas del wiki
+  permission_view_message_watchers: Ver la lista de seguidores de mensajes
+  permission_add_message_watchers: Añadir seguidores a mensajes
+  permission_delete_message_watchers: Quitar seguidores de mensajes
+  permission_view_project: Ver proyectos
+  permission_search_project: Buscar en proyectos
+  permission_view_members: Ver los miembros del proyecto
+  label_issue_attachment_added: Adjunto añadido
+  label_attachment_description: Descripción del archivo
+  label_attachment_summary:
+    one: '%{filename} y 1 archivo'
+    other: '%{filename} y %{count} archivos'
+  label_contains_any_of: contiene alguno de
+  label_has_been: ha sido
+  label_has_never_been: nunca ha sido
+  label_changed_from: cambió de
+  label_view_previous_annotation: Ver la nota anterior a este cambio
+  label_bulk_edit: Edición en bloque
+  label_user_mail_notify_about_high_priority_issues_html: Notificarme también de peticiones con prioridad <em>%{prio}</em> o mayor
+  label_auto_watch_on: Seguir automáticamente
+  label_auto_watch_on_issue_created: Peticiones que creé
+  label_auto_watch_on_issue_contributed_to: Peticiones en las que participé
+  label_days_to_html: '%{days} días hasta %{date}'
+  label_required_administrators: obligatorio para administradores
+  label_attribute_of_object: '%{name} de %{object_name}'
+  label_download_all_attachments: Descargar todos los archivos
+  label_relations_mapping: Mapa de relaciones
+  label_default_queries:
+    for_all_projects: Para todos los proyectos
+    for_current_project: Para el proyecto actual
+    for_all_users: Para todos los usuarios
+    for_this_user: Para este usuario
+  label_issue_statuses_description: Descripción de los estados de las peticiones
+  label_open_issue_statuses_description: Ver la descripción de todos los estados
+  label_assign_to_me: Asignarme
+  label_default_query: Consulta por defecto
+  label_time_by_author: '%{time} por %{author}'
+  label_involved_principals: Autor / asignado anterior
+  label_progressbar: Barra de progreso
+  label_oauth_permission_admin: Administrar este Redmine
+  label_oauth_authorized_application_plural: Aplicaciones autorizadas
+  label_updated_issues: Peticiones actualizadas
+  button_copy_link: Copiar enlace
+  button_fetch_changesets: Traer commits
+  button_add_subtask: Añadir subtarea
+  button_save_object: Guardar %{object_name}
+  button_edit_object: Editar %{object_name}
+  button_delete_object: Eliminar %{object_name}
+  button_create_and_follow: Crear y seguir
+  button_apply_issues_filter: Aplicar el filtro de peticiones
+  project_status_scheduled_for_deletion: programado para eliminarse
+  text_projects_bulk_destroy_confirmation: ¿Seguro que quiere eliminar los proyectos seleccionados y sus datos?
+  text_projects_bulk_destroy_head: 'Va a eliminar para siempre los siguientes proyectos, con sus subproyectos y todos sus datos.
+
+    Revise la información de abajo y confirme que es lo que quiere hacer.
+
+    Esta acción no se puede deshacer.
+
+    '
+  text_projects_bulk_destroy_confirm: Para confirmar, escriba "%{yes}" en el cuadro de abajo.
+  text_subprojects_bulk_destroy: 'con sus subproyectos: %{value}'
+  text_project_close_confirmation: ¿Seguro que quiere cerrar el proyecto '%{value}' y dejarlo de solo lectura?
+  text_project_reopen_confirmation: ¿Seguro que quiere reabrir el proyecto '%{value}'?
+  text_project_archive_confirmation: ¿Seguro que quiere archivar el proyecto '%{value}'?
+  text_users_bulk_destroy_head: Va a eliminar los siguientes usuarios y todas las referencias a ellos. Esto no se puede deshacer. Muchas veces es mejor bloquear a los usuarios en lugar de eliminarlos.
+  text_users_bulk_destroy_confirm: Para confirmar, escriba "%{yes}" abajo.
+  text_all_migrations_have_been_run: Se aplicaron todas las migraciones de la base de datos
+  text_default_active_job_queue_changed: Se cambió el adaptador de colas por defecto, que solo sirve para desarrollo y pruebas
+  text_select_apply_issue_status: Seleccione el estado de la petición
+  text_allowed_queries_to_select: Solo se pueden elegir consultas públicas (para cualquier usuario)
+  text_setting_config_change: Esto se configura en config/configuration.yml. Reinicie la aplicación después de editarlo.
+  text_setting_gravatar_default_initials_html: Las iniciales de los usuarios se envían a <a href="https://www.gravatar.com">https://www.gravatar.com</a> para generar sus avatares.
+  text_oauth_admin_permission: Acceso total de administración. Si lo autoriza un administrador, esta aplicación podrá leer y escribir todos los datos y actuar como otros usuarios.
+  text_oauth_admin_permission_info: Esta aplicación pide acceso total de administración. Si usted es administrador, o llega a serlo, podrá leer y escribir todos los datos y actuar como otros usuarios en su nombre. Para evitarlo, autorícela con un usuario que no sea administrador.
+  text_oauth_copy_secret_now: Copie el secreto en un lugar seguro ahora, porque no se volverá a mostrar.
+  text_oauth_implicit_permissions: Ver su nombre, usuario y correo principal
+  text_oauth_info_scopes: Seleccione los alcances que esta aplicación puede pedir. La aplicación no podrá hacer más de lo que se marque aquí y siempre estará limitada por los perfiles y proyectos del usuario que la autorizó.
+  label_import_users: Importar usuarios
+  sudo_mode_new_info_html: <strong>¿Qué está pasando?</strong> Debe confirmar su contraseña otra vez antes de hacer cambios de administración, para que su cuenta siga protegida.
+  twofa__totp__name: Aplicación de autenticación
+  twofa__totp__text_pairing_info_html: Escanee este código QR o escriba la clave en una aplicación TOTP (por ejemplo <a href="https://support.google.com/accounts/answer/1066447">Google Authenticator</a>, <a href="https://authy.com/download/">Authy</a> o <a href="https://guide.duo.com/third-party-accounts">Duo Mobile</a>) y escriba el código en el campo de abajo para activar la autenticación en dos pasos.
+  twofa__totp__label_plain_text_key: Clave en texto plano
+  twofa__totp__label_activate: Activar la aplicación de autenticación
+  twofa_currently_active: 'Activo ahora: %{twofa_scheme_name}'
+  twofa_not_active: No activado
+  twofa_hint_disabled_html: Con <strong>%{label}</strong> se desactiva la autenticación en dos pasos y se desvinculan los dispositivos de todos los usuarios.
+  twofa_hint_optional_html: Con <strong>%{label}</strong> cada usuario decide si activa la autenticación en dos pasos, salvo que alguno de sus grupos la exija.
+  twofa_hint_required_html: Con <strong>%{label}</strong> todos los usuarios deberán activar la autenticación en dos pasos en su próximo inicio de sesión.
+  twofa_hint_required_administrators_html: Con <strong>%{label}</strong> funciona como opcional, pero los usuarios con permisos de administración deberán activarla en su próximo inicio de sesión.
+  twofa_label_setup: Activar la autenticación en dos pasos
+  twofa_label_deactivation_confirmation: Desactivar la autenticación en dos pasos
+  twofa_notice_select: 'Seleccione el método de autenticación en dos pasos que quiere usar:'
+  twofa_warning_require: El administrador exige que active la autenticación en dos pasos.
+  twofa_activated: La autenticación en dos pasos se activó. Se recomienda <a data-method="post" href="%{bc_path}">generar códigos de respaldo</a> para su cuenta.
+  twofa_deactivated: La autenticación en dos pasos se desactivó.
+  twofa_mail_body_security_notification_paired: La autenticación en dos pasos se activó con %{field}.
+  twofa_mail_body_security_notification_unpaired: La autenticación en dos pasos se desactivó en su cuenta.
+  twofa_mail_body_backup_codes_generated: Se generaron nuevos códigos de respaldo de la autenticación en dos pasos.
+  twofa_mail_body_backup_code_used: Se usó un código de respaldo de la autenticación en dos pasos.
+  twofa_invalid_code: El código no es válido o ya venció.
+  twofa_label_enter_otp: Escriba el código de la autenticación en dos pasos.
+  twofa_too_many_tries: Demasiados intentos.
+  twofa_resend_code: Reenviar el código
+  twofa_code_sent: Se le envió un código de autenticación.
+  twofa_generate_backup_codes: Generar códigos de respaldo
+  twofa_text_generate_backup_codes_confirmation: Esto anula todos los códigos de respaldo actuales y genera otros nuevos. ¿Quiere continuar?
+  twofa_notice_backup_codes_generated: Se generaron sus códigos de respaldo.
+  twofa_warning_backup_codes_generated_invalidated: Se generaron nuevos códigos de respaldo. Los códigos del %{time} ya no sirven.
+  twofa_label_backup_codes: Códigos de respaldo de la autenticación en dos pasos
+  twofa_text_backup_codes_hint: Use estos códigos en lugar de una contraseña de un solo uso si no tiene a mano su segundo factor. Cada código sirve una sola vez. Se recomienda imprimirlos y guardarlos en un lugar seguro.
+  twofa_text_backup_codes_created_at: Códigos de respaldo generados el %{datetime}.
+  twofa_backup_codes_already_shown: Los códigos de respaldo no se pueden mostrar otra vez. Si los necesita, <a data-method="post" href="%{bc_path}">genere códigos nuevos</a>.
+  twofa_already_setup: La autenticación en dos pasos ya está configurada
+  twofa_text_group_required: Esta opción solo aplica cuando la autenticación en dos pasos general está en 'opcional'. Ahora es obligatoria para todos los usuarios.
+  twofa_text_group_disabled: Esta opción solo aplica cuando la autenticación en dos pasos general está en 'opcional'. Ahora está desactivada.
+  text_user_destroy_confirmation: ¿Seguro que quiere eliminar este usuario y todas las referencias a él? Esto no se puede deshacer. Muchas veces es mejor bloquear al usuario en lugar de eliminarlo. Para confirmar, escriba su usuario (%{login}) abajo.
+  text_project_destroy_enter_identifier: Para confirmar, escriba el identificador del proyecto (%{identifier}) abajo.
+  field_name_or_email_or_login: Nombre, correo o usuario
+  setting_wiki_tablesort_enabled: Ordenar tablas del wiki con JavaScript
+  reaction_text_x_other_users:
+    one: 1 persona más
+    other: '%{count} personas más'
