@@ -20,21 +20,39 @@ const resumen = document.querySelector<HTMLParagraphElement>('#resumen')!;
 const tabla = document.querySelector<HTMLTableElement>('#tabla')!;
 const filas = document.querySelector<HTMLTableSectionElement>('#filas')!;
 const recargar = document.querySelector<HTMLButtonElement>('#recargar')!;
+const filtros = document.querySelector<HTMLDivElement>('#filtros')!;
+const botonesFiltro = [...document.querySelectorAll<HTMLButtonElement>('.filtro')];
+const buscar = document.querySelector<HTMLInputElement>('#buscar')!;
+const vacio = document.querySelector<HTMLParagraphElement>('#vacio')!;
+const captura = document.querySelector<HTMLElement>('#captura')!;
+const capturaImg = document.querySelector<HTMLImageElement>('#captura-img')!;
+const irRedmine = document.querySelector<HTMLAnchorElement>('#ir-redmine')!;
 
 class ErrorDeRedmine extends Error {}
 
 type Ticket = {
   id: number;
   subject: string;
-  status: { name: string; is_closed?: boolean };
-  priority: { name: string };
+  status: { id: number; name: string; is_closed?: boolean };
+  priority: { id: number; name: string };
   author: { name: string };
   created_on: string;
 };
 
+type Filtro = 'abiertos' | 'cerrados' | 'todos';
+
+let tickets: Ticket[] = [];
+let filtro: Filtro = 'abiertos';
+let resaltado: number | undefined;
+
 function cambiarEstado(estado: Estado, texto = ''): void {
   panel.dataset.estado = estado;
   mensaje.textContent = texto;
+  if (estado !== 'enviado') {
+    captura.hidden = true;
+    if (capturaImg.src) URL.revokeObjectURL(capturaImg.src);
+    capturaImg.removeAttribute('src');
+  }
   enviar.textContent = estado === 'enviando' ? 'Enviando…' : 'Enviar reporte';
   enviar.setAttribute('aria-disabled', String(estado === 'enviando'));
   asunto.readOnly = estado === 'enviado';
@@ -135,7 +153,74 @@ function celda(texto: string, clase?: string): HTMLTableCellElement {
   return td;
 }
 
-async function cargarTickets(resaltar?: number): Promise<void> {
+function enlaceTicket(id: number, texto: string): HTMLAnchorElement {
+  const enlace = document.createElement('a');
+  enlace.href = `${__REDMINE_URL__}/issues/${id}`;
+  enlace.target = '_blank';
+  enlace.rel = 'noopener';
+  enlace.textContent = texto;
+  return enlace;
+}
+
+// Los colores van por el id del estado, así no dependen de cómo se llamen en Redmine.
+function etiquetaEstado(ticket: Ticket): HTMLTableCellElement {
+  const td = celda('', 'tabla__dato');
+  const etiqueta = document.createElement('span');
+  etiqueta.className = 'etiqueta';
+  etiqueta.dataset.estado = ticket.status.is_closed ? 'cerrado' : String(ticket.status.id);
+  etiqueta.textContent = ticket.status.name;
+  td.append(etiqueta);
+  return td;
+}
+
+function mostrarTickets(): void {
+  const texto = buscar.value.trim().toLowerCase();
+  const abiertos = tickets.filter((ticket) => !ticket.status.is_closed);
+  const cuentas: Record<Filtro, number> = {
+    abiertos: abiertos.length,
+    cerrados: tickets.length - abiertos.length,
+    todos: tickets.length,
+  };
+  for (const boton of botonesFiltro) {
+    const nombre = boton.dataset.filtro as Filtro;
+    boton.setAttribute('aria-pressed', String(nombre === filtro));
+    boton.querySelector('span')!.textContent = String(cuentas[nombre]);
+  }
+
+  const visibles = tickets.filter(
+    (ticket) =>
+      (filtro === 'todos' || Boolean(ticket.status.is_closed) === (filtro === 'cerrados')) &&
+      ticket.subject.toLowerCase().includes(texto),
+  );
+
+  filas.replaceChildren(
+    ...visibles.map((ticket) => {
+      const fila = document.createElement('tr');
+      if (ticket.id === resaltado) fila.className = 'tabla__nuevo';
+      if (ticket.status.is_closed) fila.classList.add('tabla__cerrado');
+      const fecha = new Date(ticket.created_on).toLocaleDateString('es-HN', { day: 'numeric', month: 'short', year: 'numeric' });
+      const asuntoCelda = celda('', 'tabla__asunto');
+      asuntoCelda.append(enlaceTicket(ticket.id, ticket.subject));
+      // En Redmine las prioridades van de 1 (baja) a 5 (inmediata); de alta para arriba se marcan.
+      const prioridad = celda(ticket.priority.name, ticket.priority.id >= 3 ? 'tabla__dato tabla__urgente' : 'tabla__dato');
+      fila.append(
+        celda(String(ticket.id), 'tabla__num'),
+        asuntoCelda,
+        etiquetaEstado(ticket),
+        prioridad,
+        celda(ticket.author.name, 'tabla__autor'),
+        celda(fecha, 'tabla__dato'),
+      );
+      return fila;
+    }),
+  );
+
+  tabla.hidden = visibles.length === 0;
+  vacio.hidden = visibles.length > 0 || tickets.length === 0;
+  vacio.textContent = texto ? `Ningún ticket coincide con «${buscar.value.trim()}».` : `No hay tickets ${filtro === 'cerrados' ? 'cerrados' : 'abiertos'}.`;
+}
+
+async function cargarTickets(): Promise<void> {
   recargar.disabled = true;
   try {
     const consulta = new URLSearchParams({ project_id: PROYECTO, status_id: '*', sort: 'id:desc', limit: '50' });
@@ -143,39 +228,19 @@ async function cargarTickets(resaltar?: number): Promise<void> {
     if (!respuesta.ok) throw await errorSegunRespuesta(respuesta, 'cargar los tickets');
     const datos = (await respuesta.json()) as { issues: Ticket[]; total_count: number };
 
-    filas.replaceChildren(
-      ...datos.issues.map((ticket) => {
-        const fila = document.createElement('tr');
-        if (ticket.id === resaltar) fila.className = 'tabla__nuevo';
-        if (ticket.status.is_closed) fila.classList.add('tabla__cerrado');
-        const fecha = new Date(ticket.created_on).toLocaleDateString('es-HN', { day: 'numeric', month: 'short', year: 'numeric' });
-        const asuntoCelda = celda('', 'tabla__asunto');
-        const enlace = document.createElement('a');
-        enlace.href = `${__REDMINE_URL__}/issues/${ticket.id}`;
-        enlace.target = '_blank';
-        enlace.rel = 'noopener';
-        enlace.textContent = ticket.subject;
-        asuntoCelda.append(enlace);
-        fila.append(
-          celda(String(ticket.id), 'tabla__num'),
-          asuntoCelda,
-          celda(ticket.status.name, 'tabla__dato'),
-          celda(ticket.priority.name, 'tabla__dato'),
-          celda(ticket.author.name, 'tabla__autor'),
-          celda(fecha, 'tabla__dato'),
-        );
-        return fila;
-      }),
-    );
-
+    tickets = datos.issues;
     const total = datos.total_count;
-    tabla.hidden = total === 0;
+    filtros.hidden = total === 0;
     resumen.textContent =
       total === 0
         ? 'Todavía no hay tickets en este proyecto.'
-        : `${total} ${total === 1 ? 'ticket' : 'tickets'}${total > datos.issues.length ? `, se muestran los ${datos.issues.length} más recientes` : ''}.`;
+        : `${total} ${total === 1 ? 'ticket' : 'tickets'} en Redmine${total > tickets.length ? `, se muestran los ${tickets.length} más recientes` : ''}.`;
+    mostrarTickets();
   } catch (error) {
+    tickets = [];
     tabla.hidden = true;
+    filtros.hidden = true;
+    vacio.hidden = true;
     resumen.textContent =
       error instanceof ErrorDeRedmine ? error.message : 'No hay conexión con Redmine. Revisa que el servidor esté encendido.';
   } finally {
@@ -197,11 +262,17 @@ formulario.addEventListener('submit', async (evento) => {
 
   cambiarEstado('enviando');
   try {
-    const captura = await tomarCaptura();
-    const token = await subirCaptura(captura);
+    const imagen = await tomarCaptura();
+    const token = await subirCaptura(imagen);
     const id = await crearTicket(titulo, armarDescripcion(detalle.value.trim()), token);
-    cambiarEstado('enviado', `Ticket #${id} creado en Redmine.`);
-    await cargarTickets(id);
+    cambiarEstado('enviado', 'Se creó el ');
+    mensaje.append(enlaceTicket(id, `ticket #${id}`), ' en Redmine.');
+    capturaImg.src = URL.createObjectURL(imagen);
+    captura.hidden = false;
+    resaltado = id;
+    filtro = 'abiertos';
+    buscar.value = '';
+    await cargarTickets();
   } catch (error) {
     const texto =
       error instanceof ErrorDeRedmine
@@ -223,6 +294,17 @@ nuevo.addEventListener('click', () => {
 });
 
 recargar.addEventListener('click', () => cargarTickets());
+
+for (const boton of botonesFiltro) {
+  boton.addEventListener('click', () => {
+    filtro = boton.dataset.filtro as Filtro;
+    mostrarTickets();
+  });
+}
+
+buscar.addEventListener('input', mostrarTickets);
+
+irRedmine.href = `${__REDMINE_URL__}/projects/${encodeURIComponent(PROYECTO)}/issues`;
 
 cargarProyecto();
 cargarTickets();

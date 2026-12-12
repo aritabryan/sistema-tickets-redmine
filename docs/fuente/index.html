@@ -9,6 +9,7 @@
     <header class="barra">
       <span class="barra__marca">Mesa de ayuda</span>
       <span class="barra__proyecto" id="proyecto-id"></span>
+      <a class="barra__enlace" id="ir-redmine" target="_blank" rel="noopener">Abrir Redmine</a>
     </header>
 
     <div class="pagina">
@@ -18,6 +19,15 @@
           <button class="enlace" id="recargar" type="button">Actualizar</button>
         </div>
         <p class="lista__resumen" id="resumen">Cargando tickets de Redmine…</p>
+
+        <div class="filtros" id="filtros" hidden>
+          <div class="filtros__grupo" role="group" aria-label="Mostrar">
+            <button class="filtro" type="button" data-filtro="abiertos" aria-pressed="true">Abiertos <span></span></button>
+            <button class="filtro" type="button" data-filtro="cerrados" aria-pressed="false">Cerrados <span></span></button>
+            <button class="filtro" type="button" data-filtro="todos" aria-pressed="false">Todos <span></span></button>
+          </div>
+          <input class="campo filtros__buscar" id="buscar" type="search" placeholder="Buscar por asunto" aria-label="Buscar por asunto" />
+        </div>
 
         <table class="tabla" id="tabla" hidden>
           <thead>
@@ -32,6 +42,7 @@
           </thead>
           <tbody id="filas"></tbody>
         </table>
+        <p class="lista__vacio" id="vacio" hidden></p>
       </main>
 
       <aside id="reporte" class="reporte" data-estado="listo" aria-labelledby="reporte-titulo">
@@ -52,6 +63,10 @@
             <button class="boton boton--secundario" id="nuevo" type="button">Reportar otro</button>
           </div>
           <p class="reporte__estado" id="estado" role="status" aria-live="polite"></p>
+          <figure class="reporte__captura" id="captura" hidden>
+            <img id="captura-img" alt="Captura adjunta al ticket" />
+            <figcaption>Captura adjunta al ticket</figcaption>
+          </figure>
         </form>
       </aside>
     </div>
