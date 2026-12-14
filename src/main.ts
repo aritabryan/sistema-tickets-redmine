@@ -78,7 +78,6 @@ async function errorSegunRespuesta(respuesta: Response, paso: string): Promise<E
 }
 
 async function tomarCaptura(): Promise<Blob> {
-  // Solo lo que se ve en la ventana, como una captura de pantalla.
   const lienzo = await html2canvas(document.body, {
     ignoreElements: (elemento) => elemento === panel,
     x: scrollX,
@@ -95,7 +94,6 @@ async function tomarCaptura(): Promise<Blob> {
   });
 }
 
-// Redmine primero recibe la imagen y devuelve un token para adjuntarla al ticket.
 async function subirCaptura(imagen: Blob): Promise<string> {
   const respuesta = await fetch(`${API}/uploads.json?filename=captura.png`, {
     method: 'POST',
@@ -162,7 +160,6 @@ function enlaceTicket(id: number, texto: string): HTMLAnchorElement {
   return enlace;
 }
 
-// Los colores van por el id del estado, así no dependen de cómo se llamen en Redmine.
 function etiquetaEstado(ticket: Ticket): HTMLTableCellElement {
   const td = celda('', 'tabla__dato');
   const etiqueta = document.createElement('span');
@@ -201,7 +198,6 @@ function mostrarTickets(): void {
       const fecha = new Date(ticket.created_on).toLocaleDateString('es-HN', { day: 'numeric', month: 'short', year: 'numeric' });
       const asuntoCelda = celda('', 'tabla__asunto');
       asuntoCelda.append(enlaceTicket(ticket.id, ticket.subject));
-      // En Redmine las prioridades van de 1 (baja) a 5 (inmediata); de alta para arriba se marcan.
       const prioridad = celda(ticket.priority.name, ticket.priority.id >= 3 ? 'tabla__dato tabla__urgente' : 'tabla__dato');
       fila.append(
         celda(String(ticket.id), 'tabla__num'),

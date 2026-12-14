@@ -167,7 +167,6 @@ textarea.campo { resize: vertical; min-height: 80px; }
 .reporte[data-estado='enviado'] .boton--secundario { display: inline-block; }
 .reporte[data-estado='error'] .reporte__estado { color: var(--error); }
 
-/* En pantallas angostas el formulario va primero, que es a lo que se entra */
 @media (max-width: 900px) {
   .pagina { grid-template-columns: 1fr; gap: 20px; padding: 16px; }
   .barra { padding: 12px 16px; }
@@ -175,7 +174,6 @@ textarea.campo { resize: vertical; min-height: 80px; }
   .tabla th:nth-child(5), .tabla td:nth-child(5) { display: none; }
 }
 
-/* En el celular cada ticket es un bloque: número y asunto arriba, lo demás abajo */
 @media (max-width: 600px) {
   .tabla, .tabla tbody { display: block; }
   .tabla thead { display: none; }
